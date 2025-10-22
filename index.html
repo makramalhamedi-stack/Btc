@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ماسح البتكوين الهجين</title>
+
+  <!-- ربط ملف التنسيق -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <meta name="theme-color" content="#00ffe0">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>⚡ ماسح البتكوين الهجين ⚡</h1>
+      <p class="subtitle">تطبيق بتصميم مستقبلي لفحص المفاتيح</p>
+    </header>
+
+    <main>
+      <div class="input-group">
+        <label>بداية النطاق (HEX 64)</label>
+        <input id="startHex" placeholder="0000...0001" />
+      </div>
+
+      <div class="input-group">
+        <label>نهاية النطاق (HEX 64)</label>
+        <input id="endHex" placeholder="0000...FFFF" />
+      </div>
+
+      <div class="input-group">
+        <label>عناوين (Targets)</label>
+        <textarea id="targetsArea" placeholder="1BoatSLRHtKNngkdXEeobR76b53LETtpyT&#10;1dice8EMZmqKvrGE4Qc9bUFf9PX3xaYDp"></textarea>
+        <input id="targetsFile" type="file" accept=".txt" />
+      </div>
+
+      <div class="options-grid">
+        <div>
+          <label>عدد المفاتيح في المرحلة</label>
+          <input id="phaseLimit" type="number" value="2000000" />
+        </div>
+        <div>
+          <label>حجم الدفعة</label>
+          <input id="blockSize" type="number" value="10000" />
+        </div>
+        <div>
+          <label>زمن الاستئناف (ثوانٍ)</label>
+          <input id="timeoutSec" type="number" value="900" />
+        </div>
+        <div>
+          <label>استهلاك المعالج</label>
+          <select id="cpuUtil">
+            <option value="0.10">10%</option>
+            <option value="0.25">25%</option>
+            <option value="0.50" selected>50%</option>
+            <option value="0.75">75%</option>
+            <option value="1.00">100%</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="switches">
+        <label><input id="compressed" type="checkbox" checked /> مفتاح عام مضغوط</label>
+        <label><input id="mainnet" type="checkbox" checked /> شبكة Mainnet</label>
+        <label><input id="keepAwake" type="checkbox" /> أبقِ الشاشة مستيقظة</label>
+      </div>
+
+      <div class="buttons">
+        <button id="startBtn" class="btn primary">🚀 بدء الفحص</button>
+        <button id="stopBtn" class="btn danger" disabled>⛔ إيقاف</button>
+        <button id="continueBtn" class="btn accent" disabled>▶️ متابعة</button>
+      </div>
+
+      <div class="stats">
+        <p>الإجمالي : <span id="totalChecked">0</span></p>
+        <p>المتبقي : <span id="remaining">—</span></p>
+        <p>السرعة : <span id="rate">—</span></p>
+        <p>العد التنازلي : <span id="countdown">—</span></p>
+      </div>
+
+      <div class="progress"><span id="bar"></span></div>
+      <pre id="status" class="status-box">جاهز...</pre>
+    </main>
+
+    <footer>
+      <p>⚠️ لأغراض تعليمية فقط — تصميم مستقبلي © 2025</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
